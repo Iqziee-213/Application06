@@ -1,0 +1,60 @@
+﻿@page "/notify-display"
+@using Application06.Services
+@using Application06.Models
+@inject NotificationService EngineService
+@inject NotificationConfig SystemConfig
+@rendermode InteractiveServer
+
+<div class="container mt-5">
+    <div class="card col-md-7 mx-auto shadow-sm border-dark">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Live Application Notification Hub</h5>
+            <button class="btn btn-sm btn-outline-light px-3 fw-bold" @onclick="RefreshView">🔄 Query Stream</button>
+        </div>
+        <div class="card-body p-4">
+
+            @if (notificationsList == null)
+            {
+                <p class="text-muted italic text-center">Querying layout components streams safely...</p>
+            }
+            else
+            {
+                <div class="notification-stream">
+                    @foreach (var message in notificationsList)
+                    {
+                        @if (SystemConfig.NotificationStyle == "Compact")
+                        {
+                            <div class="alert alert-sm alert-dark py-1 px-3 my-2 border-start border-3 border-info text-truncate small shadow-sm">
+                                ⚡ @message
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="card border border-info mb-3 shadow-sm">
+                                <div class="card-body bg-light py-2 px-3">
+                                    <h6 class="text-info fw-bold mb-1">Architecture Diagnostics Payload Node</h6>
+                                    <p class="font-monospace text-dark mb-0 small">@message</p>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<string>? notificationsList;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RefreshView();
+    }
+
+    private async Task RefreshView()
+    {
+        notificationsList = await EngineService.GetNotificationsAsync();
+    }
+}

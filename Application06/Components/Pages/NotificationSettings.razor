@@ -1,0 +1,32 @@
+﻿@page "/notify-settings"
+@using Application06.Models
+@inject NotificationConfig SystemConfig
+@rendermode InteractiveServer
+
+<div class="container mt-5">
+    <div class="card col-md-6 mx-auto shadow-sm border-info">
+        <div class="card-header bg-info text-dark text-center">
+            <h4 class="mb-0 fw-bold">Notification System Console</h4>
+        </div>
+        <div class="card-body p-4">
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Default Display Queue Max Boundary:</label>
+                <input type="number" class="form-control border-info" @bind="SystemConfig.DefaultNumberOfNotifications" min="1" max="10" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Global UI Layout Topography Style:</label>
+                <select class="form-select border-info" @bind="SystemConfig.NotificationStyle">
+                    <option value="Compact">Compact Ribbon Matrix</option>
+                    <option value="Detailed">Detailed Semantic Cards View</option>
+                </select>
+            </div>
+
+            <div class="alert alert-secondary text-center py-2 small mb-0 mt-4">
+                ⚙️ Configurations overwrite internal memory models across the active framework instantly.
+            </div>
+
+        </div>
+    </div>
+</div>
